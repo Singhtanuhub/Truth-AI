@@ -1,0 +1,269 @@
+/* styles.css - Styles for popup and content script */
+
+/* Popup Styles */
+.container {
+    width: 380px;
+    min-height: 400px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 16px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.tagline {
+    font-size: 12px;
+    opacity: 0.8;
+    margin: 4px 0 0;
+}
+
+.status-section {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #10b981;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+.btn-small {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.results-section {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.results-section h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.credibility-meter {
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.credibility-meter.high {
+    background: #10b98120;
+    color: #059669;
+}
+
+.credibility-meter.medium {
+    background: #f59e0b20;
+    color: #d97706;
+}
+
+.credibility-meter.low {
+    background: #ef444420;
+    color: #dc2626;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.alert.scam {
+    background: #fed7aa;
+    color: #ea580c;
+    border-left: 4px solid #ea580c;
+}
+
+.alert.fake {
+    background: #fee2e2;
+    color: #dc2626;
+    border-left: 4px solid #dc2626;
+}
+
+.alert.real {
+    background: #dcfce7;
+    color: #16a34a;
+    border-left: 4px solid #16a34a;
+}
+
+.explanation {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.recommendations {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.recommendations ul {
+    margin: 5px 0;
+    padding-left: 20px;
+}
+
+.settings-section {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.settings-section h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.settings-section label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.api-status {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.status-badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.status-badge.connected {
+    background: #10b98120;
+    color: #059669;
+}
+
+.status-badge.offline {
+    background: #ef444420;
+    color: #dc2626;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: white;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: #dc2626;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Content Script Styles */
+.misinfo-tooltip {
+    position: fixed;
+    background: #1f2937;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 10000;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.misinfo-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 10px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #1f2937 transparent;
+}

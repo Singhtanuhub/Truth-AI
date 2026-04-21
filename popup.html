@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { width: 350px; padding: 15px; font-family: Arial; background: linear-gradient(135deg, #667eea, #764ba2); }
+        .header { text-align: center; color: white; margin-bottom: 15px; }
+        button { width: 100%; padding: 10px; margin: 5px 0; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #6b7280; color: white; }
+        .results { background: white; border-radius: 8px; padding: 10px; margin-top: 15px; display: none; }
+        .status { background: white; border-radius: 8px; padding: 8px; margin-bottom: 10px; text-align: center; font-size: 12px; }
+        .score { text-align: center; padding: 10px; border-radius: 5px; margin: 10px 0; font-weight: bold; }
+        .score-high { background: #10b98120; color: #059669; }
+        .score-medium { background: #f59e0b20; color: #d97706; }
+        .score-low { background: #ef444420; color: #dc2626; }
+        .alert { padding: 8px; border-radius: 5px; margin: 8px 0; font-size: 12px; }
+        .alert-scam { background: #fed7aa; color: #ea580c; }
+        .alert-fake { background: #fee2e2; color: #dc2626; }
+        .alert-real { background: #dcfce7; color: #16a34a; }
+        .footer { text-align: center; font-size: 10px; color: white; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header"><h3>🔍 Misinformation Detector</h3></div>
+    <div class="status" id="statusMsg">✅ Ready</div>
+    <button id="scanPageBtn" class="btn-primary">📄 Scan This Page</button>
+    <button id="scanSelectionBtn" class="btn-secondary">📝 Scan Selected Text</button>
+    <div id="results" class="results">
+        <h4>📊 Results</h4>
+        <div id="resultsContent"></div>
+    </div>
+    <div class="footer">Report: cybercrime.gov.in</div>
+    <script src="popup.js"></script>
+</body>
+</html>
